@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","framework":"nextjs","functions":{"app/api/read-text/route.ts":{"maxDuration":120},"app/api/read/route.ts":{"maxDuration":120}}}
