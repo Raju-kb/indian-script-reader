@@ -50,16 +50,16 @@ function normalise(raw: Record<string, unknown>, outputLanguage: string, provide
 
 async function callGemini(prompt: string, imageBase64?: string, mimeType?: string): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const parts: Record<string, unknown>[] = [{ text: prompt }];
   if (imageBase64) {
     parts.push({ inline_data: { mime_type: mimeType || "image/jpeg", data: imageBase64 } });
   }
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key ?? "" },
       body: JSON.stringify({
         contents: [{ parts }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.2 },
